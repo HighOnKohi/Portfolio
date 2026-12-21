@@ -1,4 +1,10 @@
 import { useState } from "react";
+import adstraImage from "./res/adstra-card.jpeg";
+import docudashImage from "./res/docudash-card.jpeg";
+import monolithImage from "./res/monolith-card.jpeg";
+import visualingoImage from "./res/visualingo-card.jpeg";
+
+const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
 const projects = [
   {
@@ -8,7 +14,7 @@ const projects = [
     summary: "An all-in-one admissions tracking system built for Siena College of Taytay to streamline monthly schedules, manage school inventory, and track key statistics at a glance.",
     type: "React · Firebase",
     href: "https://github.com/HighOnKohi/",
-    image: "/src/res/adstra-card.jpeg",
+    image: adstraImage,
   },
   {
     number: "02",
@@ -17,7 +23,7 @@ const projects = [
     summary: "An interactive sign language training app that uses real-time camera recognition to track steady handshapes and dynamic movements, making FSL learning accessible and engaging.",
     type: "Computer Vision · EdTech",
     href: "https://github.com/HighOnKohi/",
-    image: "/src/res/visualingo-card.jpeg",
+    image: visualingoImage,
   },
   {
     number: "03",
@@ -26,7 +32,7 @@ const projects = [
     summary: "An all-in-one restaurant POS featuring interactive floor plan management, QR table ordering, and unified kitchen and service interfaces.",
     type: "Full-Stack · Web App",
     href: "https://github.com/HighOnKohi/",
-    image: "/src/res/monolith-card.jpeg",
+    image: monolithImage,
   },
   {
     number: "04",
@@ -35,7 +41,7 @@ const projects = [
     summary: "An efficient barangay document request and queue management system that simplifies processing, tracking, and counter pickup for local communities and administrators.",
     type: "Queue Management · Web Portal",
     href: "https://github.com/HighOnKohi/",
-    image: "/src/res/docudash-card.jpeg",
+    image: docudashImage,
   },
 ];
 
@@ -190,12 +196,79 @@ function Education() {
 }
 
 function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionMessage, setSubmissionMessage] = useState(
+    formspreeEndpoint ? "" : "The form isn't connected yet. Please email me directly."
+  );
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    if (!formspreeEndpoint) {
+      setSubmissionMessage("The form isn't connected yet. Please email me directly.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmissionMessage("");
+
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+
+      if (!response.ok) {
+        setSubmissionMessage(
+          response.status === 429
+            ? "Too many submissions right now. Please try again later or email me directly."
+            : "Your message couldn't be sent. Please try again or email me directly."
+        );
+        return;
+      }
+
+      form.reset();
+      setSubmissionMessage("Thanks for reaching out. Your message has been sent.");
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setSubmissionMessage("Your message couldn't be sent. Please check your connection or email me directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
       <div className="contact-copy">
         <p className="eyebrow">03 — Your turn</p>
         <h2 id="contact-title">Have something<br />good in <span>mind?</span></h2>
         <p className="body-copy">I’m always happy to hear about internship opportunities, thoughtful projects, or just say hello.</p>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <label>
+            Name
+            <input name="name" type="text" autoComplete="name" maxLength="120" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" maxLength="254" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" maxLength="5000" required />
+          </label>
+          <div className="form-honeypot" aria-hidden="true">
+            <label>
+              Leave this field empty
+              <input name="_gotcha" type="text" tabIndex="-1" autoComplete="off" />
+            </label>
+          </div>
+          <button className="button button-dark contact-submit" type="submit" disabled={isSubmitting || !formspreeEndpoint}>
+            {isSubmitting ? "Sending…" : "Send message"} <span aria-hidden="true">↗</span>
+          </button>
+          <p className="form-status" role="status" aria-live="polite">{submissionMessage}</p>
+        </form>
         <a className="contact-email" href="mailto:vincent.marcial.gutierrez@gmail.com">vincent.marcial.gutierrez@gmail.com <span aria-hidden="true">↗</span></a>
       </div>
       <GlassCard className="contact-side">
