@@ -13,7 +13,7 @@ const projects = [
     title: "ADSTRA",
     summary: "An all-in-one admissions tracking system built for Siena College of Taytay to streamline monthly schedules, manage school inventory, and track key statistics at a glance.",
     type: "React · Firebase",
-    href: "https://github.com/HighOnKohi/",
+    href: "https://adstrack-14f7b.web.app/",
     image: adstraImage,
   },
   {
@@ -22,7 +22,7 @@ const projects = [
     title: "Visualingo",
     summary: "An interactive sign language training app that uses real-time camera recognition to track steady handshapes and dynamic movements, making FSL learning accessible and engaging.",
     type: "Computer Vision · EdTech",
-    href: "https://github.com/HighOnKohi/",
+    href: "https://visua-lingo.vercel.app/",
     image: visualingoImage,
   },
   {
@@ -31,7 +31,7 @@ const projects = [
     title: "Monolith POS",
     summary: "An all-in-one restaurant POS featuring interactive floor plan management, QR table ordering, and unified kitchen and service interfaces.",
     type: "Full-Stack · Web App",
-    href: "https://github.com/HighOnKohi/",
+    href: "https://monolith-pos.vercel.app/",
     image: monolithImage,
   },
   {
@@ -40,7 +40,7 @@ const projects = [
     title: "DocuDash",
     summary: "An efficient barangay document request and queue management system that simplifies processing, tracking, and counter pickup for local communities and administrators.",
     type: "Queue Management · Web Portal",
-    href: "https://github.com/HighOnKohi/",
+    href: "https://www.docudash-ph.online/",
     image: docudashImage,
   },
 ];
@@ -99,15 +99,6 @@ function Hero() {
           <span className="meta-divider" aria-hidden="true" />
           <span>Working worldwide</span>
         </div>
-      </div>
-      <div className="hero-art" aria-label="Abstract geometric illustration" role="img">
-        <div className="art-orbit orbit-one" />
-        <div className="art-orbit orbit-two" />
-        <div className="art-sun" />
-        <div className="art-block block-one" />
-        <div className="art-block block-two" />
-        <span className="art-caption">A little structure.<br />A lot of curiosity.</span>
-        <span className="art-index">01 / 04</span>
       </div>
     </section>
   );
